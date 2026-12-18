@@ -22,7 +22,7 @@ USER root
 RUN CGO_ENABLED=1 GOOS=linux GOEXPERIMENT=strictfipsruntime go build -buildvcs=false -tags strictfipsruntime -a -o manager .
 RUN bash hack/get_aihub_manifests.sh /workspace/opt/manifests-template
 
-FROM registry.access.redhat.com/ubi10/ubi-minimal:10.3@sha256:5d4c239582d5bb9e080ccc7f766330852edd66c3dc43dcb0f7c1d4ab39055b51
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.3@sha256:e4afdd8e55559329964e4935c83bfe0dafe65dd3ece550c4e5f531127b6c31ae
  
 WORKDIR /
 COPY --from=builder /workspace/manager .
