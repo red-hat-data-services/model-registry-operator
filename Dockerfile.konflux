@@ -2,7 +2,7 @@
 ARG SOURCE_CODE=.
  
 # Build the manager binary
-FROM registry.access.redhat.com/ubi9/go-toolset:1.27@sha256:87df76b7a413e22ea68c47bf6543ad08137d8842eabfe8c35a40bd13fe59f2c2 as builder
+FROM registry.access.redhat.com/ubi10/go-toolset:1.27@sha256:91eacae433d01c621797f6c07beb86a9ccb4952cf4d839e6c55c71ba2bf2c34e as builder
  
 ## Build args to be used at this step
 ARG SOURCE_CODE
@@ -22,7 +22,7 @@ USER root
 RUN CGO_ENABLED=1 GOOS=linux GOEXPERIMENT=strictfipsruntime go build -buildvcs=false -tags strictfipsruntime -a -o manager .
 RUN bash hack/get_aihub_manifests.sh /workspace/opt/manifests-template
 
-FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.8@sha256:d638f3b49b79575329aacdae2739f954effe2467c12147711e73445c4fc97819
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.3@sha256:e4afdd8e55559329964e4935c83bfe0dafe65dd3ece550c4e5f531127b6c31ae
  
 WORKDIR /
 COPY --from=builder /workspace/manager .
@@ -32,7 +32,7 @@ USER 65532:65532
 ENTRYPOINT ["/manager"]
  
 LABEL com.redhat.component="odh-model-registry-operator-container" \
-      name="managed-open-data-hub/odh-model-registry-operator-rhel8" \
+      name="managed-open-data-hub/odh-model-registry-operator-rhel10" \
       description="Manages lifecycle of RHOAI Model Registry custom resources and associated Kubernetes resources" \
       summary="odh-model-registry-operator-container" \
       maintainer="['managed-open-data-hub@redhat.com']" \
